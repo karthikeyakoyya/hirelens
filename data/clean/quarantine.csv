@@ -1,0 +1,13 @@
+application_id,job_code,candidate_id,applied_on,ai_screen_score,total_exp_years,screened_on,interview_on,offer_on,decision_on,current_stage,final_status,ai_score,reason
+A-100326,DAT-201,C-20326,2026-06-19,63,1.3,,,,2027-02-25,Applied,Rejected,63.0,decision_on is after the export date
+A-100588,DAT-201,C-20588,2026-07-08,3,9.3,,,,2027-10-21,Applied,Rejected,3.0,decision_on is after the export date
+A-100653,ENG-104,C-20653,2026-07-13,N/A,2.2,2026-07-10,2026-07-25,,2026-07-26,Interview,Rejected,,screened_on is earlier than applied_on
+A-100684,ENG-101,C-20684,2026-07-15,74,2.8,2026-07-13,2026-07-28,,2026-08-02,Interview,Rejected,74.0,screened_on is earlier than applied_on
+A-101076,SAL-301,C-21076,2026-08-08,N/A,2.1,2026-08-02,2026-08-21,2026-08-27,2026-09-02,Hired,Hired,,screened_on is earlier than applied_on
+A-101133,ENG-101,C-21133,2026-08-11,83,1.1,2026-08-08,2026-08-20,,2026-08-25,Interview,Rejected,83.0,screened_on is earlier than applied_on
+A-101325,MKT-501,C-21325,2026-08-21,49,2.3,2026-08-14,2026-08-29,,2026-09-02,Interview,Rejected,49.0,screened_on is earlier than applied_on
+A-101372,ENG-101,C-21372,2026-08-25,54,2.3,2026-08-23,2026-08-31,,2026-09-04,Interview,Rejected,54.0,screened_on is earlier than applied_on
+A-102123,ENG-105,C-22123,2026-10-04,3,8.0,2026-10-02,2026-10-11,2026-10-18,2026-10-22,Hired,Hired,3.0,screened_on is earlier than applied_on
+A-102246,DAT-201,C-22246,2026-10-12,80,0.1,2026-10-10,2026-10-22,,2026-10-24,Interview,Rejected,80.0,screened_on is earlier than applied_on
+A-102277,ENG-106,C-22277,2026-10-13,90,,2026-10-14,2026-10-22,,2027-06-04,Interview,Rejected,90.0,decision_on is after the export date
+A-102609,MKT-502,C-22609,2026-11-03,84,0.3,2026-11-02,2026-11-09,,2026-11-19,Interview,Rejected,84.0,screened_on is earlier than applied_on

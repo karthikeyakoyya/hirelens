@@ -1,0 +1,7 @@
+pandas>=2.2
+numpy>=1.26
+scipy>=1.11
+duckdb>=1.0
+openpyxl>=3.1
+pytest>=8.0
+scikit-learn>=1.4   # only used by the tests, to cross-check the AUC

@@ -1,0 +1,21 @@
+job_code,title,department,location,openings,posted_on,seniority,weight,planned_close,closed_on,status
+ENG-101,Backend Engineer,Engineering,Hyderabad,8,2026-05-11,mid,1.6,,,Open
+ENG-102,Frontend Engineer,Engineering,Hyderabad,5,2026-05-18,mid,1.4,2026-09-18,2026-09-18,Closed
+ENG-103,Full Stack Engineer (Fresher),Engineering,Hyderabad,9,2026-06-01,junior,2.2,,,Open
+ENG-104,DevOps Engineer,Engineering,Remote,3,2026-07-06,mid,0.7,2026-10-23,2026-10-23,Closed
+ENG-105,ML Engineer,Engineering,Hyderabad,4,2026-07-20,senior,1.0,,2026-11-12,Filled
+ENG-106,QA Automation Engineer,Engineering,Hyderabad,4,2026-08-10,junior,1.1,2026-10-30,2026-10-30,Closed
+DAT-201,Data Analyst (Fresher),Data & Product,Hyderabad,5,2026-06-15,junior,2.6,,,Open
+DAT-202,Product Analyst,Data & Product,Hyderabad,3,2026-08-03,mid,1.2,,2026-09-17,Filled
+DAT-203,Product Manager,Data & Product,Hyderabad,2,2026-09-07,senior,0.8,,,Open
+SAL-301,Account Executive,Sales,Hyderabad,8,2026-05-25,mid,1.8,2026-09-25,2026-09-25,Closed
+SAL-302,Sales Development Representative,Sales,Hyderabad,10,2026-06-08,junior,2.4,,,Open
+SAL-303,Enterprise Sales Lead,Sales,Remote,3,2026-08-24,senior,0.6,,,Open
+SAL-304,Inside Sales Associate,Sales,Hyderabad,6,2026-09-14,junior,1.5,,,Open
+CS-401,Customer Success Manager,Customer Success,Hyderabad,4,2026-06-22,mid,1.2,2026-10-16,2026-10-16,Closed
+CS-402,Support Specialist,Customer Success,Hyderabad,8,2026-07-13,junior,1.8,,,Open
+CS-403,Onboarding Specialist,Customer Success,Hyderabad,4,2026-09-21,junior,1.0,,,Open
+MKT-501,Content Marketer,Marketing,Remote,3,2026-07-27,mid,1.1,2026-10-09,2026-10-25,Filled
+MKT-502,Growth Marketing Associate,Marketing,Hyderabad,4,2026-09-28,junior,1.3,,,Open
+OPS-601,HR Operations Associate,Operations,Hyderabad,4,2026-08-17,junior,1.4,2026-11-06,2026-11-01,Filled
+OPS-602,Finance Associate,Operations,Hyderabad,3,2026-10-05,junior,0.9,,,Open

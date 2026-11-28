@@ -1,0 +1,7 @@
+department,hires,avg_days,median_days,p90_days
+Marketing,5,21.8,23.0,25.8
+Operations,4,24.0,23.0,31.9
+Data & Product,8,22.6,22.5,29.3
+Sales,13,23.8,22.0,30.4
+Customer Success,5,26.0,22.0,35.4
+Engineering,19,20.1,20.0,25.2

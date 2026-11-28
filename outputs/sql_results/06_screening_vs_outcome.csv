@@ -1,0 +1,5 @@
+score_band,applicants,pass_rate_pct,resolved_applications,offer_rate_pct,hire_rate_pct
+0-39,368,8.4,368.0,0.82,0.54
+40-59,1075,15.0,1069.0,0.56,0.37
+60-79,953,37.1,933.0,4.39,3.32
+80-100,279,49.5,266.0,7.14,4.51

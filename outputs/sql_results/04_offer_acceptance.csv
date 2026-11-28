@@ -1,0 +1,7 @@
+department,offers_made,accepted,declined,acceptance_rate_pct
+Engineering,31.0,19.0,12.0,61.3
+Customer Success,8.0,5.0,3.0,62.5
+Operations,6.0,4.0,2.0,66.7
+Sales,17.0,13.0,3.0,81.3
+Data & Product,10.0,8.0,0.0,100.0
+Marketing,5.0,5.0,0.0,100.0

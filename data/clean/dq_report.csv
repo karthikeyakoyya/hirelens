@@ -1,0 +1,14 @@
+check,status,rows_affected,treatment
+Job codes match the jobs master,Pass,0,"873 codes had odd case, spaces or underscores and were normalised; 0 still had no match in jobs_master.csv."
+Final status uses known values,Pass,0,Mixed upper/lower case was mapped to one spelling per status.
+Dates readable,Pass,0,"Four layouts (yyyy-mm-dd, dd/mm/yyyy, dd-Mon-yyyy, yyyy/mm/dd) were read into one date type."
+AI score present,Warn,142,"86 blank and 56 'N/A' values stay empty. They are shown as 'No score', never as zero."
+AI score within 0 to 100,Warn,14,Values such as 870 (an extra zero) were blanked rather than guessed.
+One row per application,Pass,71,71 older snapshots of the same application_id were dropped; the most advanced row was kept.
+Dates follow the stage order,Warn,9,Rows where a stage is dated before the one it follows were moved to quarantine.csv and left out of the analysis.
+No dates after the export date,Warn,3,Rows dated after 27 Nov 2026 were moved to quarantine.csv and left out of the analysis.
+Job-board rows match an application,Warn,48,Board rows with no matching candidate and job in the ATS were ignored.
+Source of application known,Warn,59,"Applications found in neither the job-board export nor the recruiter tracker are labelled Unknown, not guessed."
+Recruiter tracker agrees with the ATS on offers,Warn,2,The ATS status is treated as the record. Conflicts are listed in outputs/offer_conflicts.csv for a recruiter to check.
+Funnel counts shrink at every stage,Pass,0,Applied >= Screened >= Interview >= Offer >= Hired.
+application_id is unique in the final table,Pass,0,2857 applications kept out of 2940 raw ATS rows.

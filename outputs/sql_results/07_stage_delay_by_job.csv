@@ -1,0 +1,6 @@
+job_code,title,n_recent,n_earlier,median_recent,median_earlier,ratio
+SAL-302,Sales Development Representative,10,41,13.0,7.0,1.86
+DAT-201,Data Analyst (Fresher),11,60,9.0,7.0,1.29
+ENG-103,Full Stack Engineer (Fresher),15,85,8.0,7.0,1.14
+DAT-203,Product Manager,9,9,7.0,8.0,0.88
+CS-402,Support Specialist,10,28,6.0,7.0,0.86

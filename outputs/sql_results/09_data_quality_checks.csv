@@ -1,0 +1,9 @@
+check_name,problems
+Duplicate application ids,0
+Stage dated before the one it follows,0
+Dates after the export date,0
+Hired without an offer date,0
+Job code missing from the jobs table,0
+Score outside 0-100,0
+"Unknown source (kept, not guessed)",59
+"No score (kept, not set to zero)",152

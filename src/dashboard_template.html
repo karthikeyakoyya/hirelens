@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HireLens hiring ledger</title>
+<style>
+@font-face{font-family:"Big Shoulders Display";src:url(data:font/woff2;base64,__FONT_DISPLAY__) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Schibsted Grotesk";src:url(data:font/woff2;base64,__FONT_BODY__) format("woff2");font-weight:400 900;font-display:swap}
+:root{
+  --desk:#dbe3d8; --sheet:#fcfcf7; --ink:#1d2b24; --soft:#56635b; --rule:#c3ccc0;
+  --hi:#f4d03f; --stamp:#b8322a; --ok:#2f7d5c; --bar:#3f6b55; --bar2:#a9bfa8; --note:#fff2a8;
+  --disp:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --body:"Schibsted Grotesk","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--desk);color:var(--ink);font:15px/1.5 var(--body);padding:1.2rem 1rem 3rem}
+.wrap{max-width:1120px;margin:0 auto}
+header.top{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:.7rem}
+.mark{font:800 2.6rem/1 var(--disp);letter-spacing:.01em;margin:0}
+.mark small{display:block;font:500 .9rem/1.3 var(--body);color:var(--soft);letter-spacing:0;margin-top:.25rem}
+.stamp{font:700 1.05rem/1 var(--disp);letter-spacing:.06em;color:var(--stamp);border:2px solid var(--stamp);padding:.3rem .6rem .25rem;transform:rotate(-3deg);border-radius:3px;opacity:.9}
+.filters{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;margin:.2rem 0 .9rem}
+.filters label{font-size:.85rem;color:var(--soft);display:flex;gap:.4rem;align-items:center}
+select{font:inherit;color:var(--ink);background:var(--sheet);border:1.5px solid var(--ink);border-radius:3px;padding:.3rem .5rem}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px;box-shadow:0 0 0 5px var(--ink)}
+nav[role=tablist]{display:flex;gap:.25rem;flex-wrap:wrap;padding-left:.8rem}
+nav button{font:700 1.05rem/1 var(--disp);letter-spacing:.03em;border:1.5px solid #9fae9c;border-bottom:none;background:#c7d3c3;color:var(--soft);
+  padding:.55rem 1rem .5rem;border-radius:9px 9px 0 0;cursor:pointer;margin-bottom:-1.5px}
+nav button[aria-selected=true]{background:var(--sheet);color:var(--ink);border-color:var(--ink);position:relative;z-index:2;padding-bottom:.65rem}
+nav button:hover{color:var(--ink)}
+main.sheet{background:var(--sheet);border:1.5px solid var(--ink);border-radius:4px 14px 4px 4px;padding:1.5rem 1.5rem 1.8rem;min-height:30rem;position:relative}
+section[hidden]{display:none}
+h2{font:800 1.9rem/1.05 var(--disp);margin:0 0 .6rem}
+h3{font:700 1.2rem/1.1 var(--disp);margin:1.4rem 0 .5rem;letter-spacing:.02em}
+p{margin:.3rem 0}
+.soft{color:var(--soft)}
+mark{background:linear-gradient(transparent 58%,var(--hi) 58%);color:inherit;padding:0 .08em}
+.lede{font:600 1.75rem/1.25 var(--body);max-width:38ch;letter-spacing:-.01em}
+.lede mark{font-weight:800}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:2rem}
+@media(max-width:860px){.grid2{grid-template-columns:1fr}}
+.kpis{display:flex;flex-wrap:wrap;gap:0;margin:1.2rem 0 0;border-top:1.5px solid var(--ink)}
+.kpi{flex:1 1 7.5rem;padding:.6rem .8rem .5rem 0;border-bottom:1px dashed var(--rule)}
+.kpi b{display:block;font:800 2.1rem/1 var(--disp)}
+.kpi span{font-size:.8rem;color:var(--soft)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th{font:700 .8rem/1.2 var(--body);text-align:left;color:var(--soft);padding:.4rem .5rem;border-bottom:1.5px solid var(--ink);cursor:default;white-space:nowrap}
+th.sort{cursor:pointer}
+th.sort:hover{color:var(--ink)}
+td{padding:.38rem .5rem;border-bottom:1px solid var(--rule);vertical-align:middle}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.inbar{position:relative;min-width:6rem}
+.inbar i{position:absolute;left:0;top:50%;height:68%;transform:translateY(-50%);background:var(--bar2);z-index:0;border-radius:0 2px 2px 0}
+.inbar span{position:relative;z-index:1;padding-left:.3rem;font-variant-numeric:tabular-nums}
+.tag{font-size:.75rem;padding:.05rem .4rem;border:1px solid var(--ink);border-radius:20px}
+.tag.Open{background:var(--hi)} .tag.Filled{background:#cfe3d3} .tag.Closed{background:#e6e6df;color:var(--soft);border-color:var(--soft)}
+svg{display:block;max-width:100%;height:auto;overflow:visible}
+svg text{font-family:var(--body);fill:var(--ink)}
+.cap{font-size:.82rem;color:var(--soft);margin-top:.3rem;max-width:70ch}
+.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.3rem 1.1rem;margin-top:1rem}
+.note{background:var(--note);padding:.9rem 1rem 1rem;box-shadow:2px 3px 0 rgba(29,43,36,.18);min-height:9.5rem;position:relative}
+.note:nth-child(odd){transform:rotate(-.8deg)} .note:nth-child(even){transform:rotate(.7deg)}
+.note.High{background:#ffe1b8}
+.note h4{margin:0 0 .35rem;font:700 1.05rem/1.1 var(--disp);letter-spacing:.03em}
+.note p{font-size:.88rem;line-height:1.4}
+.note .next{margin-top:.5rem;font-size:.8rem;color:#4a4320}
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:3px;overflow:hidden;margin:.3rem 0 .6rem}
+.seg button{font:600 .85rem var(--body);border:none;background:var(--sheet);padding:.35rem .8rem;cursor:pointer;color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--sheet)}
+.report{max-width:46rem}
+.report h1{font:800 1.5rem/1.1 var(--disp);margin:.8rem 0 .2rem}
+.report h2{font:700 1.25rem/1.1 var(--disp);margin:1.4rem 0 .4rem;padding-bottom:.2rem;border-bottom:1.5px solid var(--ink)}
+.report .lede{font-size:1.15rem;font-weight:500;max-width:none;letter-spacing:0}
+.report .sub{color:var(--soft)}
+.report .note{background:#fff;box-shadow:none;transform:none;min-height:0;border-left:4px solid var(--hi);padding:.3rem .8rem}
+.report ul{padding-left:1.2rem}
+.report table{margin:.6rem 0 1rem}
+.foot{margin-top:1.2rem;font-size:.8rem;color:var(--soft);max-width:80ch}
+.empty{padding:2rem 0;color:var(--soft)}
+@media(max-width:560px){main.sheet{padding:1rem}.lede{font-size:1.4rem}.mark{font-size:2.1rem}}
+@media(prefers-reduced-motion:no-preference){.stamp{transition:transform .2s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1 class="mark">HireLens<small>Hiring report, simulated customer account</small></h1>
+    <div class="stamp" role="note">Simulated data</div>
+  </header>
+  <div class="filters">
+    <label>Department <select id="fDept"></select></label>
+    <label>Applied in <select id="fPeriod">
+      <option value="all">All time</option>
+      <option value="90">Last 90 days</option>
+      <option value="30">Last 30 days</option>
+    </select></label>
+    <span class="soft" id="fCount"></span>
+  </div>
+  <nav role="tablist" aria-label="Views" id="tabs"></nav>
+  <main class="sheet" id="sheet"></main>
+  <p class="foot">Data pulled 27 Nov 2026 from three exports (applicant tracking system, job boards, recruiter tracker), cleaned by the code in this project. Every person and figure is simulated.
+  Time to hire counts days from application to accepted offer. Offer acceptance is accepted divided by accepted plus declined.</p>
+</div>
+
+<script id="payload" type="application/json">__PAYLOAD__</script>
+<script>
+(function(){
+"use strict";
+var P = JSON.parse(document.getElementById("payload").textContent);
+var K = P.cols, ROWS = P.rows.map(function(r){var o={};K.forEach(function(k,i){o[k]=r[i]});return o});
+var EXPORT = P.export_date;
+
+/* ---------- helpers ---------- */
+function median(a){ if(!a.length) return null; var s=a.slice().sort(function(x,y){return x-y}), m=s.length>>1; return s.length%2? s[m] : (s[m-1]+s[m])/2; }
+function sum(a){ return a.reduce(function(x,y){return x+y},0); }
+function pct(n,d,dp){ return d? (100*n/d).toFixed(dp==null?0:dp)+"%" : "-"; }
+function fmt(n){ return Number(n).toLocaleString("en-US"); }
+function addDays(iso,d){ var t=new Date(iso+"T00:00:00Z"); t.setUTCDate(t.getUTCDate()+d); return t.toISOString().slice(0,10); }
+function monday(iso){ var t=new Date(iso+"T00:00:00Z"); var dow=(t.getUTCDay()+6)%7; t.setUTCDate(t.getUTCDate()-dow); return t.toISOString().slice(0,10); }
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]}); }
+function shortDate(iso){ var t=new Date(iso+"T00:00:00Z"); return t.toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"}); }
+
+function stats(rows){
+  var hired = rows.filter(function(r){return r.hired===1});
+  var acc = hired.length, dec = sum(rows.map(function(r){return r.declined}));
+  return {
+    applicants: rows.length,
+    passed: rows.filter(function(r){return r.screened}).length,
+    interviews: rows.filter(function(r){return r.interview}).length,
+    offers: rows.filter(function(r){return r.offer}).length,
+    hires: acc, declined: dec,
+    medianDays: median(hired.map(function(r){return r.days_to_hire})),
+    acceptance: (acc+dec)? acc/(acc+dec) : null,
+    hireRate: rows.length? acc/rows.length : null
+  };
+}
+window.HL = {stats: stats, rows: ROWS};
+
+/* ---------- state ---------- */
+var state = {tab:"overview", dept:"All", period:"all", sortKey:"applicants", sortDir:-1, outcome:"passed", report:"weekly"};
+function filtered(){
+  var from = state.period==="all" ? "0000-00-00" : addDays(EXPORT, -Number(state.period));
+  return ROWS.filter(function(r){ return (state.dept==="All"||r.department===state.dept) && r.applied>=from; });
+}
+
+/* ---------- chart pieces ---------- */
+function funnelSvg(s){
+  var items=[["Applied",s.applicants],["Screened",s.passed],["Interview",s.interviews],["Offer",s.offers],["Hired",s.hires]];
+  var W=560,rowH=46,left=96,right=110,max=Math.max(1,items[0][1]);
+  var out='<svg viewBox="0 0 '+W+' '+(rowH*items.length+6)+'" role="img" aria-label="Hiring funnel">';
+  items.forEach(function(it,i){
+    var y=i*rowH+4, w=Math.max(3,(W-left-right)*it[1]/max);
+    var prev = i? items[i-1][1] : null;
+    out+='<text x="0" y="'+(y+24)+'" font-size="15" font-weight="600">'+it[0]+'</text>';
+    out+='<rect x="'+left+'" y="'+y+'" width="'+w+'" height="32" fill="'+(i===items.length-1?"var(--stamp)":"var(--bar)")+'" rx="1"/>';
+    out+='<text x="'+(left+w+8)+'" y="'+(y+22)+'" font-size="15" font-weight="700">'+fmt(it[1])+'</text>';
+    if(prev) out+='<text x="'+(W)+'" y="'+(y+22)+'" font-size="12.5" text-anchor="end" class="soft" style="fill:var(--soft)">'+pct(it[1],prev)+' of '+items[i-1][0].toLowerCase()+'</text>';
+  });
+  return out+'</svg>';
+}
+function trendSvg(rows){
+  var byW={}, hires={};
+  rows.forEach(function(r){ var w=monday(r.applied); byW[w]=(byW[w]||0)+1; if(r.hired===1){ var h=monday(r.decision); hires[h]=(hires[h]||0)+1; }});
+  var weeks=Object.keys(byW).sort().filter(function(w){ return addDays(w,6)<=EXPORT; });
+  if(weeks.length<2) return '<p class="empty">Not enough weeks in this selection to draw a trend.</p>';
+  var W=620,H=220,L=36,R=14,T=14,B=30, max=Math.max.apply(null,weeks.map(function(w){return byW[w]}));
+  max=Math.ceil(max/10)*10||10;
+  function x(i){return L+(W-L-R)*i/(weeks.length-1)} function y(v){return T+(H-T-B)*(1-v/max)}
+  var d=weeks.map(function(w,i){return (i?"L":"M")+x(i).toFixed(1)+" "+y(byW[w]).toFixed(1)}).join(" ");
+  var out='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Applicants per week">';
+  [0,.5,1].forEach(function(f){ var v=max*f; out+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="var(--rule)" stroke-dasharray="3 4"/><text x="'+(L-6)+'" y="'+(y(v)+4)+'" font-size="11" text-anchor="end" style="fill:var(--soft)">'+Math.round(v)+'</text>'; });
+  out+='<path d="'+d+'" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/>';
+  weeks.forEach(function(w,i){
+    out+='<circle cx="'+x(i)+'" cy="'+y(byW[w])+'" r="2.6" fill="var(--ink)"><title>Week of '+shortDate(w)+': '+byW[w]+' applicants</title></circle>';
+    if(hires[w]) out+='<rect x="'+(x(i)-3)+'" y="'+(H-B-hires[w]*4)+'" width="6" height="'+(hires[w]*4)+'" fill="var(--stamp)"><title>'+hires[w]+' hired, week of '+shortDate(w)+'</title></rect>';
+  });
+  [0,Math.floor(weeks.length/2),weeks.length-1].forEach(function(i){ out+='<text x="'+x(i)+'" y="'+(H-8)+'" font-size="11" text-anchor="'+(i===0?"start":i===weeks.length-1?"end":"middle")+'" style="fill:var(--soft)">'+shortDate(weeks[i])+'</text>'; });
+  return out+'</svg><p class="cap">Line: people who applied each week. Red bars: people who accepted an offer that week. The current week is left out until it is complete.</p>';
+}
+function stripSvg(rows){
+  var hired=rows.filter(function(r){return r.hired===1});
+  if(!hired.length) return '<p class="empty">Nobody was hired in this selection.</p>';
+  var depts=P.departments.filter(function(d){return hired.some(function(r){return r.department===d})});
+  var W=620,rowH=40,L=130,R=16,T=8,B=28, maxD=Math.max(60,Math.ceil(Math.max.apply(null,hired.map(function(r){return r.days_to_hire}))/10)*10);
+  function x(v){return L+(W-L-R)*v/maxD}
+  var H=T+rowH*depts.length+B, out='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Days to hire by department">';
+  for(var v=0;v<=maxD;v+=10){ out+='<line x1="'+x(v)+'" x2="'+x(v)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="var(--rule)" stroke-dasharray="2 4"/><text x="'+x(v)+'" y="'+(H-10)+'" font-size="11" text-anchor="middle" style="fill:var(--soft)">'+v+'</text>'; }
+  depts.forEach(function(d,i){
+    var y=T+rowH*i+rowH/2, g=hired.filter(function(r){return r.department===d}), m=median(g.map(function(r){return r.days_to_hire}));
+    out+='<text x="0" y="'+(y+4)+'" font-size="13" font-weight="600">'+esc(d)+'</text>';
+    out+='<rect x="'+(x(m)-2)+'" y="'+(y-13)+'" width="4" height="26" fill="var(--hi)" stroke="var(--ink)" stroke-width=".8"/>';
+    g.forEach(function(r,j){ var jy=y+((j*37%11)-5)*1.4; out+='<circle cx="'+x(r.days_to_hire)+'" cy="'+jy+'" r="3.6" fill="var(--bar)" fill-opacity=".85" stroke="var(--sheet)" stroke-width=".8"><title>'+esc(r.job_code)+': '+r.days_to_hire+' days</title></circle>'; });
+  });
+  return out+'</svg><p class="cap">Each dot is one hire, in days from application to accepted offer. The yellow tick is the median for that department.</p>';
+}
+function sourceSvg(rows){
+  var srcs=P.sources, tot=rows.length, th=sum(rows.map(function(r){return r.hired}));
+  if(!th) return '<p class="empty">Nobody was hired in this selection, so there is nothing to compare.</p>';
+  var data=srcs.map(function(s){ var g=rows.filter(function(r){return r.source===s}); return {s:s,n:g.length,h:sum(g.map(function(r){return r.hired}))}; }).filter(function(d){return d.n>0});
+  var W=520,H=420,L=48,B=44,T=12,R=20, m=Math.max(0.4, Math.max.apply(null,data.map(function(d){return Math.max(d.n/tot,d.h/th)})));
+  m=Math.ceil(m*10)/10;
+  function x(v){return L+(W-L-R)*v/m} function y(v){return T+(H-T-B)*(1-v/m)}
+  var out='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Share of applicants against share of hires by source">';
+  for(var t=0;t<=m+1e-9;t+=0.1){ out+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(t)+'" y2="'+y(t)+'" stroke="var(--rule)" stroke-dasharray="2 4"/><text x="'+(L-6)+'" y="'+(y(t)+4)+'" font-size="11" text-anchor="end" style="fill:var(--soft)">'+Math.round(t*100)+'%</text><text x="'+x(t)+'" y="'+(H-B+16)+'" font-size="11" text-anchor="middle" style="fill:var(--soft)">'+Math.round(t*100)+'%</text>'; }
+  out+='<line x1="'+x(0)+'" y1="'+y(0)+'" x2="'+x(m)+'" y2="'+y(m)+'" stroke="var(--ink)" stroke-width="1.5"/>';
+  out+='<text x="'+x(m*0.62)+'" y="'+(y(m*0.62)+18)+'" font-size="12" transform="rotate(-0 0 0)" style="fill:var(--soft)">on this line, hires match applicants</text>';
+  var placed=[];
+  data.forEach(function(d){
+    var cx=x(d.n/tot), cy=y(d.h/th), r=6+Math.sqrt(d.n)/2.2, good=(d.h/th)>=(d.n/tot);
+    var ly=cy+4; placed.forEach(function(p){ if(Math.abs(p.ly-ly)<15 && Math.abs(p.cx-cx)<150) ly=p.ly+15; }); placed.push({cx:cx,ly:ly});
+    out+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+(good?"var(--ok)":"var(--stamp)")+'" fill-opacity=".8" stroke="var(--ink)"><title>'+esc(d.s)+': '+d.n+' applicants, '+d.h+' hires</title></circle>';
+    out+='<text x="'+(cx+r+5)+'" y="'+ly+'" font-size="13" font-weight="700">'+esc(d.s)+'</text>';
+  });
+  out+='<text x="'+((L+W-R)/2)+'" y="'+(H-6)+'" font-size="12.5" text-anchor="middle" style="fill:var(--soft)">Share of all applicants</text>';
+  out+='<text x="12" y="'+((T+H-B)/2)+'" font-size="12.5" text-anchor="middle" transform="rotate(-90 12 '+((T+H-B)/2)+')" style="fill:var(--soft)">Share of all hires</text>';
+  return out+'</svg><p class="cap">Above the line a source sends more than its share of hires (green). Below it, fewer (red). Dot size shows how many people applied.</p>';
+}
+function bandsSvg(rows){
+  var pop=rows.filter(function(r){return (r.screen_result==="Passed"||r.screen_result==="Rejected") && r.score!==null});
+  var pops = state.outcome==="passed" ? pop : pop.filter(function(r){return r.resolved===1});
+  var key = state.outcome==="passed" ? function(r){return r.screen_result==="Passed"?1:0} : state.outcome==="offer" ? function(r){return r.offer?1:0} : function(r){return r.hired};
+  var bands=P.bands.filter(function(b){return b!=="No score"});
+  var W=560,H=300,L=44,B=52,T=12,R=10;
+  var vals=bands.map(function(b){ var g=pops.filter(function(r){return r.score_band===b}); return {b:b,n:g.length,k:sum(g.map(key))}; });
+  var top=Math.max(0.1,Math.max.apply(null,vals.map(function(v){return v.n? v.k/v.n:0})));
+  var step=top<0.2?0.05:0.2; top=Math.min(1,Math.ceil(top/step-1e-9)*step); if(top<=0) top=step; if(top/step%2!==0 && top>0.2) top=Math.ceil(top/(2*step))*2*step;
+  function y(v){return T+(H-T-B)*(1-v/top)}
+  var bw=(W-L-R)/bands.length, out='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Outcome rate by AI score band">';
+  [0,top/2,top].forEach(function(t){ out+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(t)+'" y2="'+y(t)+'" stroke="var(--rule)" stroke-dasharray="2 4"/><text x="'+(L-6)+'" y="'+(y(t)+4)+'" font-size="11" text-anchor="end" style="fill:var(--soft)">'+(t*100).toFixed(t<0.1?1:0)+'%</text>'; });
+  vals.forEach(function(v,i){
+    var rate=v.n? v.k/v.n:0, bx=L+bw*i+bw*0.18, w=bw*0.64;
+    out+='<rect x="'+bx+'" y="'+y(rate)+'" width="'+w+'" height="'+(y(0)-y(rate))+'" fill="var(--bar)"><title>'+v.k+' of '+v.n+'</title></rect>';
+    out+='<text x="'+(bx+w/2)+'" y="'+(y(rate)-6)+'" font-size="13" font-weight="700" text-anchor="middle">'+(rate*100).toFixed(rate<0.1?1:0)+'%</text>';
+    out+='<text x="'+(bx+w/2)+'" y="'+(H-B+18)+'" font-size="13" font-weight="600" text-anchor="middle">'+v.b+'</text>';
+    out+='<text x="'+(bx+w/2)+'" y="'+(H-B+34)+'" font-size="11.5" text-anchor="middle" style="fill:var(--soft)">'+fmt(v.k)+' of '+fmt(v.n)+'</text>';
+  });
+  return out+'</svg>';
+}
+function segSvg(){
+  var segs=P.audit.segments, ov=P.audit.overall[0];
+  var groups=[["experience_band","By experience"],["source","By source"],["department","By department"]];
+  var items=[]; groups.forEach(function(g){ items.push({head:g[1]}); segs.filter(function(x){return x.dimension===g[0]}).forEach(function(x){items.push(x)}); });
+  var W=560,rowH=28,L=150,R=20,T=8,B=26,lo=0.4,hi=0.9;
+  function x(v){return L+(W-L-R)*(v-lo)/(hi-lo)}
+  var H=T+rowH*items.length+B, out='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="How well the score ranks passers, by segment">';
+  [0.5,0.6,0.7,0.8,0.9].forEach(function(v){ out+='<line x1="'+x(v)+'" x2="'+x(v)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="var(--rule)" stroke-dasharray="2 4"/><text x="'+x(v)+'" y="'+(H-8)+'" font-size="11" text-anchor="middle" style="fill:var(--soft)">'+v.toFixed(1)+'</text>'; });
+  out+='<line x1="'+x(ov.auc)+'" x2="'+x(ov.auc)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="var(--ink)" stroke-width="1.6"/>';
+  items.forEach(function(s,i){
+    var y=T+rowH*i+rowH/2;
+    if(s.head){ out+='<text x="0" y="'+(y+4)+'" font-size="12" font-weight="800" style="fill:var(--soft)">'+s.head+'</text>'; return; }
+    var weak=s.weaker_than_overall;
+    out+='<text x="10" y="'+(y+4)+'" font-size="12.5" font-weight="'+(weak?800:500)+'">'+esc(s.segment)+'</text>';
+    out+='<line x1="'+x(s.ci_low)+'" x2="'+x(s.ci_high)+'" y1="'+y+'" y2="'+y+'" stroke="'+(weak?"var(--stamp)":"var(--bar)")+'" stroke-width="3"/>';
+    out+='<circle cx="'+x(s.auc)+'" cy="'+y+'" r="5" fill="'+(weak?"var(--stamp)":"var(--bar)")+'" stroke="var(--sheet)" stroke-width="1.5"><title>'+esc(s.segment)+': '+s.auc.toFixed(2)+' ('+s.ci_low.toFixed(2)+' to '+s.ci_high.toFixed(2)+'), '+s.applications+' applications</title></circle>';
+  });
+  return out+'</svg><p class="cap">Each dot is how well the score ranks people who passed above people who did not (0.5 is a coin flip, 1.0 is perfect); the line is the 95% range. The black line is the overall result. Whole data set, not filtered.</p>';
+}
+
+/* ---------- views ---------- */
+function lede(s, rows){
+  var span = state.period==="all" ? "Since May" : "In the last "+state.period+" days";
+  var who = state.dept==="All" ? "" : " for "+esc(state.dept);
+  if(!rows.length) return "No applications match this selection.";
+  var t = s.hires? "Half of the people hired took <mark>"+s.medianDays.toFixed(s.medianDays%1?1:0)+" days</mark> or less from application to accepted offer." : "Nobody has accepted an offer in this selection yet.";
+  return span+", <mark>"+fmt(s.applicants)+" people</mark> applied"+who+". <mark>"+pct(s.passed,s.applicants)+"</mark> passed screening and <mark>"+pct(s.hires,s.applicants,1)+"</mark> were hired. "+t;
+}
+function viewOverview(rows){
+  var s=stats(rows);
+  var open = state.dept==="All"? P.jobs.filter(function(j){return j.status==="Open"}).length : P.jobs.filter(function(j){return j.status==="Open"&&j.department===state.dept}).length;
+  return '<h2>Where hiring stands</h2><div class="grid2"><div><p class="lede">'+lede(s,rows)+'</p>'+
+   '<div class="kpis">'+
+   '<div class="kpi"><b>'+fmt(s.applicants)+'</b><span>applicants</span></div>'+
+   '<div class="kpi"><b>'+open+'</b><span>open jobs</span></div>'+
+   '<div class="kpi"><b>'+(s.medianDays==null?"-":s.medianDays.toFixed(s.medianDays%1?1:0))+'</b><span>median days to hire</span></div>'+
+   '<div class="kpi"><b>'+(s.acceptance==null?"-":Math.round(100*s.acceptance)+"%")+'</b><span>offers accepted</span></div>'+
+   '</div></div><div><h3>People at each stage</h3>'+funnelSvg(s)+'</div></div>'+
+   '<h3>Week by week</h3>'+trendSvg(rows);
+}
+function jobRows(rows){
+  return P.jobs.filter(function(j){return state.dept==="All"||j.department===state.dept}).map(function(j){
+    var g=rows.filter(function(r){return r.job_code===j.job_code}), h=g.filter(function(r){return r.hired===1});
+    return {job_code:j.job_code,title:j.title,department:j.department,status:j.status,openings:j.openings,applicants:g.length,
+      perOpening:g.length/j.openings,passRate:g.length? g.filter(function(r){return r.screened}).length/g.length : 0,
+      hires:h.length,median:median(h.map(function(r){return r.days_to_hire}))};
+  });
+}
+function viewJobs(rows){
+  var jr=jobRows(rows), k=state.sortKey, d=state.sortDir;
+  jr.sort(function(a,b){ var x=a[k],y=b[k]; if(x==null) x=-Infinity; if(y==null) y=-Infinity; return (x<y?-1:x>y?1:0)*d; });
+  var mx=Math.max(1,Math.max.apply(null,jr.map(function(j){return j.applicants})));
+  function th(label,key,num){ return '<th class="sort'+(num?' num':'')+'" data-sort="'+key+'" tabindex="0" aria-sort="'+(k===key?(d<0?"descending":"ascending"):"none")+'">'+label+(k===key?(d<0?" ↓":" ↑"):"")+'</th>'; }
+  var h='<h2>Jobs</h2><p class="soft">Click a column to sort. Applicants are counted for the period and department chosen above.</p><div style="overflow-x:auto"><table><thead><tr>'+
+    th("Job","title")+th("Department","department")+th("Status","status")+th("Applicants","applicants",1)+th("Per opening","perOpening",1)+th("Passed screening","passRate",1)+th("Hires","hires",1)+th("Median days to hire","median",1)+'</tr></thead><tbody>';
+  jr.forEach(function(j){
+    h+='<tr><td><b>'+esc(j.title)+'</b> <span class="soft">'+esc(j.job_code)+'</span></td><td>'+esc(j.department)+'</td><td><span class="tag '+j.status+'">'+j.status+'</span></td>'+
+      '<td class="num inbar"><i style="width:'+(100*j.applicants/mx)+'%"></i><span>'+fmt(j.applicants)+'</span></td><td class="num">'+j.perOpening.toFixed(0)+'</td><td class="num">'+Math.round(100*j.passRate)+'%</td><td class="num">'+j.hires+'</td><td class="num">'+(j.median==null?"-":j.median.toFixed(j.median%1?1:0))+'</td></tr>';
+  });
+  return h+'</tbody></table></div><h3>How long each hire took</h3>'+stripSvg(rows);
+}
+function viewSources(rows){
+  var tot=rows.length, th=sum(rows.map(function(r){return r.hired}));
+  var h='<h2>Where applicants and hires come from</h2><div class="grid2"><div>'+sourceSvg(rows)+'</div><div><table><thead><tr><th>Source</th><th class="num">Applicants</th><th class="num">Hires</th><th class="num">Hire rate</th><th class="num">Quality index</th></tr></thead><tbody>';
+  P.sources.forEach(function(s){ var g=rows.filter(function(r){return r.source===s}); if(!g.length) return; var hh=sum(g.map(function(r){return r.hired}));
+    var qi=(th&&tot)? (hh/th)/(g.length/tot):null;
+    h+='<tr><td><b>'+esc(s)+'</b></td><td class="num">'+fmt(g.length)+'</td><td class="num">'+hh+'</td><td class="num">'+pct(hh,g.length,1)+'</td><td class="num">'+(qi==null?"-":qi.toFixed(2))+'</td></tr>'; });
+  return h+'</tbody></table><p class="cap">Quality index is a source’s share of hires divided by its share of applicants. Above 1 beats the average.</p></div></div>';
+}
+function viewScreening(rows){
+  var ov=P.audit.overall, lab={passed:"Passed screening",offer:"Received an offer",hired:"Was hired"};
+  var o = ov[state.outcome==="passed"?0:state.outcome==="offer"?1:2];
+  var h='<h2>Does a higher AI score lead to better outcomes?</h2><p class="soft" style="max-width:62ch">Applications with a screening decision and a score. For offers and hires, only applications that are no longer open are counted.</p>'+
+   '<div class="seg" role="group" aria-label="Outcome">'+["passed","offer","hired"].map(function(k){return '<button data-outcome="'+k+'" aria-pressed="'+(state.outcome===k)+'">'+lab[k]+'</button>'}).join("")+'</div>'+
+   '<div class="grid2"><div>'+bandsSvg(rows)+'<p class="cap">Share of people in each score band who reached this outcome. Follows the department and period above.</p></div>'+
+   '<div><p class="lede" style="font-size:1.35rem">The score ranks someone with this outcome above someone without it <mark>'+Math.round(o.auc*100)+'%</mark> of the time (range '+Math.round(o.ci_low*100)+'% to '+Math.round(o.ci_high*100)+'%, based on '+o.had_outcome+' cases).</p>'+
+   (o.had_outcome<100?'<p class="cap">Few cases, so the range is wide. Read this as a direction, not a precise number.</p>':'')+
+   '<h3>Which groups does it work less well for?</h3>'+segSvg()+'</div></div>';
+  return h;
+}
+function viewWatch(){
+  if(!P.alerts.length) return '<h2>Watchlist</h2><p class="empty">Nothing unusual found.</p>';
+  return '<h2>Watchlist</h2><p class="soft" style="max-width:62ch">Patterns the checks found in the latest data. Each note says what changed and who to ask.</p><div class="notes">'+
+   P.alerts.map(function(a){ return '<article class="note '+a.severity+'"><h4>'+esc(a.type)+' ('+a.severity.toLowerCase()+')</h4><p>'+esc(a.plain_text)+'</p><p class="next">'+esc(a.check)+'</p></article>'; }).join("")+'</div>';
+}
+function viewReports(){
+  var seg='<div class="seg" role="group" aria-label="Report"><button data-report="weekly" aria-pressed="'+(state.report==="weekly")+'">Weekly</button><button data-report="monthly" aria-pressed="'+(state.report==="monthly")+'">Monthly</button></div>';
+  return '<h2>Leadership reports</h2><p class="soft">Written from the numbers. The latest full week and the latest full month.</p>'+seg+'<div class="report">'+P.reports[state.report]+'</div>';
+}
+
+var TABS=[["overview","Overview"],["jobs","Jobs"],["sources","Sources"],["screening","Screening check"],["watch","Watchlist"],["reports","Reports"]];
+function render(){
+  var rows=filtered();
+  document.getElementById("fCount").textContent = fmt(rows.length)+" applications";
+  var tabs=document.getElementById("tabs");
+  tabs.innerHTML=TABS.map(function(t){return '<button role="tab" id="tab-'+t[0]+'" aria-selected="'+(state.tab===t[0])+'" aria-controls="sheet" data-tab="'+t[0]+'" tabindex="'+(state.tab===t[0]?0:-1)+'">'+t[1]+'</button>'}).join("");
+  var v = state.tab==="overview"? viewOverview(rows) : state.tab==="jobs"? viewJobs(rows) : state.tab==="sources"? viewSources(rows) : state.tab==="screening"? viewScreening(rows) : state.tab==="watch"? viewWatch() : viewReports();
+  var sheet=document.getElementById("sheet"); sheet.setAttribute("role","tabpanel"); sheet.setAttribute("aria-labelledby","tab-"+state.tab);
+  sheet.innerHTML=v;
+}
+document.addEventListener("click",function(e){
+  var t=e.target.closest("[data-tab],[data-sort],[data-outcome],[data-report]"); if(!t) return;
+  if(t.dataset.tab){ state.tab=t.dataset.tab; render(); var b=document.getElementById("tab-"+state.tab); if(b) b.focus(); }
+  else if(t.dataset.sort){ if(state.sortKey===t.dataset.sort) state.sortDir*=-1; else {state.sortKey=t.dataset.sort; state.sortDir=(t.dataset.sort==="title"||t.dataset.sort==="department"||t.dataset.sort==="status")?1:-1;} render(); }
+  else if(t.dataset.outcome){ state.outcome=t.dataset.outcome; render(); }
+  else if(t.dataset.report){ state.report=t.dataset.report; render(); }
+});
+document.addEventListener("keydown",function(e){
+  var t=e.target;
+  if(t.dataset && t.dataset.sort && (e.key==="Enter"||e.key===" ")){ e.preventDefault(); t.click(); }
+  if(t.getAttribute && t.getAttribute("role")==="tab" && (e.key==="ArrowRight"||e.key==="ArrowLeft")){
+    var i=TABS.findIndex(function(x){return x[0]===state.tab}); i=(i+(e.key==="ArrowRight"?1:TABS.length-1))%TABS.length; state.tab=TABS[i][0]; render(); document.getElementById("tab-"+state.tab).focus();
+  }
+});
+var fd=document.getElementById("fDept"); fd.innerHTML='<option value="All">All departments</option>'+P.departments.map(function(d){return '<option>'+esc(d)+'</option>'}).join("");
+fd.addEventListener("change",function(){state.dept=fd.value;render()});
+document.getElementById("fPeriod").addEventListener("change",function(e){state.period=e.target.value;render()});
+render();
+})();
+</script>
+</body>
+</html>
